@@ -1,0 +1,11 @@
+.build/
+.swiftpm/
+dist/
+.DS_Store
+*.xcodeproj/
+xcuserdata/
+
+# Claude / AI assistant files (not part of the software)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
