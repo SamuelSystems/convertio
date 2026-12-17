@@ -14,6 +14,14 @@ rm -rf $APP && mkdir -p $APP/Contents/{MacOS,Resources}
 cp "$BIN" $APP/Contents/MacOS/
 cp Resources/Info.plist $APP/Contents/
 
+# App icon: Resources/AppIcon.png (1024px, exported from AppIcon.svg) -> AppIcon.icns
+ICONSET=$(mktemp -d)/AppIcon.iconset && mkdir -p $ICONSET
+for s in 16 32 128 256 512; do
+  sips -z $s $s Resources/AppIcon.png --out $ICONSET/icon_${s}x${s}.png >/dev/null
+  sips -z $((s*2)) $((s*2)) Resources/AppIcon.png --out $ICONSET/icon_${s}x${s}@2x.png >/dev/null
+done
+iconutil -c icns $ICONSET -o $APP/Contents/Resources/AppIcon.icns
+
 if [ "${BUNDLE_FFMPEG:-0}" = "1" ]; then
   FF=${FFMPEG_BIN:-$(command -v ffmpeg || true)}
   [ -n "$FF" ] && cp "$FF" $APP/Contents/Resources/ffmpeg && echo "bundled ffmpeg: $FF"
